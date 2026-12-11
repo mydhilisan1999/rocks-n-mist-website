@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rocks N Mist — The Resort</title>
+<meta name="description" content="Rocks N Mist — a resort in the misty hills of Munnar, Kerala.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 44 30%22%3E%3Cpath d=%22M2 26 L12 10 L17 17 L25 4 L32 14 L35 11 L42 26%22 fill=%22none%22 stroke=%22%23D2B36C%22 stroke-width=%222.4%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F0E5}
+a{color:#123D32}a:hover{color:#80634B}
+.nav a{color:#F5F0E5;text-decoration:none;transition:color .3s ease}.nav a:hover,.nav a.on{color:#D2B36C}
+.btn{transition:background-color .35s ease,color .35s ease,transform .35s ease,box-shadow .35s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(18,61,50,.16)}
+.btn-gold:hover{background:#C6A55B!important;color:#123D32!important}
+.btn-green:hover{background:#0C2E25!important;color:#F5F0E5!important}
+.btn-line:hover{background:#123D32!important;color:#F5F0E5!important}
+.btn-lineg:hover{background:#D2B36C!important;color:#123D32!important}
+.tl{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-position:0 100%;background-repeat:no-repeat;padding-bottom:3px;transition:background-size .45s ease,color .3s ease}
+.tl:hover{background-size:100% 1px}
+.tl .ar{display:inline-block;transition:transform .35s ease}.tl:hover .ar{transform:translateX(5px)}
+.ph{overflow:hidden}
+.ph>[data-picture-slot]{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+@keyframes rv{from{clip-path:inset(16% 0 0 0);opacity:.35}to{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.hero-in{animation:up 1.4s cubic-bezier(.2,.7,.2,1) both}
+@supports (animation-timeline: view()){
+.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+.up{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:960px){.navlinks{display:none!important}.g2{grid-template-columns:1fr!important}.g2>*{margin-top:0!important}.g4{grid-template-columns:repeat(2,minmax(0,1fr))!important}.g4>*{margin-top:0!important}.book{grid-template-columns:1fr 1fr!important}.gal{grid-template-columns:repeat(2,minmax(0,1fr))!important}.gal>*{grid-column:span 1!important;grid-row:span 2!important}.ord{order:-1}}
+@media (max-width:600px){.g4{grid-template-columns:1fr!important}.book{grid-template-columns:1fr!important}}
+html{scroll-padding-top:0px}
+/* cinematic scrolling: script-driven so it works in every browser */
+.rm-motion .rv{animation:none!important;opacity:0;transform:translateY(26px);transition:opacity 1.2s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform 1.4s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+.rm-motion .rv.is-in{opacity:1;transform:none}
+.rm-motion .ph.rv{opacity:1;transform:none}
+.rm-motion .ph::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(135deg,#A8C9B5 0%,#85AA94 100%);transform:scaleX(1);transform-origin:right center;transition:transform 1.35s cubic-bezier(.77,0,.18,1) var(--d,0ms)}
+.rm-motion .ph.is-in::after{transform:scaleX(0)}
+.rm-motion .ph>[data-picture-slot]{scale:1.15;will-change:translate,scale;transition:scale 2.2s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+.rm-motion .ph.is-in>[data-picture-slot]{scale:1}
+.rm-motion .ph{will-change:translate}
+.rm-motion .herokb{will-change:translate}
+.burger{display:inline-flex}
+.mmenu{display:flex}
+@media (max-width:960px){.burger{display:inline-flex}.mmenu{display:flex}}
+@media (min-width:760px){.rhero h1{white-space:nowrap}}
+.cta-hero .up{animation:none!important}
+.mmenu a.mlink{font-family:Montserrat,sans-serif;font-size:15px;font-weight:500;letter-spacing:0.02em;padding:16px 0;border-bottom:1px solid rgba(128,99,75,0.18);color:#123D32;text-decoration:none;transition:color .3s ease}
+.mmenu a.mlink:hover,.mmenu a.mlink.on{color:#6E5440}
+.mmenu a.mlink.on{font-weight:700}
+.mback{display:block}
+@media (max-width:960px){.mback{display:block}}
+@keyframes mmIn{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes mbIn{from{opacity:0}to{opacity:1}}
+.mmenu{animation:mmIn .45s cubic-bezier(.2,.7,.2,1) both}
+.mback{animation:mbIn .35s ease both}
+@media (prefers-reduced-motion: reduce){.mmenu,.mback{animation:none}}
+@media (max-width:960px){.g4.stx{grid-template-columns:repeat(4,minmax(0,1fr))!important}.stx>div{padding:20px 8px!important}.stx>div:first-child{padding-left:0!important}.stx .cnt{font-size:clamp(20px,5.4vw,52px)!important;white-space:nowrap}.stx>div>div:last-child{font-size:clamp(11px,2.9vw,14px)!important;line-height:1.4}}
+/* ---------- menu button on the left (all screen sizes) ---------- */
+.nav{justify-content:flex-start!important}
+.nav .navlinks{margin-left:auto}
+@media (max-width:960px){.nav .navbook{margin-left:auto}}
+@media (max-width:600px){
+  .nav{flex-wrap:nowrap!important;gap:12px!important;padding-left:16px!important;padding-right:16px!important}
+  .nav .navname{display:none}
+  .nav .navbook{padding:10px 14px!important;font-size:11px!important;letter-spacing:.08em!important;white-space:nowrap}
+}
+/* ---------- mobile layout ---------- */
+@media (max-width:960px){
+  html,body{overflow-x:clip}
+  .g2>*,.g4>*,.gal>*{min-width:0}
+  img,video{max-width:100%}
+  section[style*="padding: 150px"],section[style*="padding: 140px"],section[style*="padding: 130px"],section[style*="padding: 120px"]{padding-top:88px!important;padding-bottom:88px!important}
+  div[style*="padding: 120px max"]{padding-top:72px!important;padding-bottom:72px!important}
+  [style*="gap: 140px"]{gap:80px!important}
+  [style*="margin-bottom: 96px"],[style*="margin-bottom: 80px"],[style*="margin-bottom: 64px"]{margin-bottom:44px!important}
+  .g2{gap:36px!important}
+  .ph:not(.gal .ph){height:auto!important;min-height:0!important;aspect-ratio:4/3}
+  [style*="padding-left: 40px"]{padding-left:0!important}
+  p[style*="margin: 52px 0 0"]{margin-top:0!important}
+}
+@media (max-width:600px){
+  section[style*="padding: 150px"],section[style*="padding: 140px"],section[style*="padding: 130px"],section[style*="padding: 120px"]{padding-top:64px!important;padding-bottom:64px!important}
+  h2{font-size:clamp(34px,9vw,44px)!important}
+  h3{font-size:clamp(28px,7.6vw,38px)!important}
+  p{overflow-wrap:break-word}
+  .book{width:calc(100vw - 32px)!important}
+  .book label{border-right:0!important;border-bottom:1px solid #DDD5C3;padding:10px 16px!important}
+  .gal{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:120px!important;gap:12px!important}
+  .gal>*{grid-column:span 1!important;grid-row:span 2!important}
+  .gal>*:nth-child(3n+1),.gal>*:last-child:nth-child(3n+2){grid-column:span 2!important}
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.ft a{color:#F5F0E5;text-decoration:none}.ft a:hover{color:#F5F0E5}
+.ft .soc:hover{background:#D2B36C;border-color:#D2B36C}
+/* entrance: the footer itself stays put and opaque (so no page background ever shows above it);
+   only its content fades and rises in, one piece after another */
+.ft-motion .fr{opacity:0;translate:0 20px;transition:opacity 1.3s cubic-bezier(.22,.61,.36,1) calc(var(--i,0) * 160ms + 500ms),translate 1.6s cubic-bezier(.16,.84,.3,1) calc(var(--i,0) * 160ms + 500ms)}
+.ft-motion.ft-in .fr{opacity:1;translate:0 0}
+.ft-motion .ft-rule{scale:0 1;transition:scale 1.6s cubic-bezier(.16,.84,.3,1) calc(var(--i,0) * 160ms + 600ms)}
+.ft-motion.ft-in .ft-rule{scale:1 1}
+.ft-motion .ft-land{scale:1.04;will-change:translate}
+@media (max-width:600px){
+  .ft [style*="height: 540px"]{height:360px!important}
+  .ft [style*="margin-top: -250px"]{margin-top:-160px!important}
+  .ft p{padding:0 8px}
+}
+/* taller landscape above the footer content (set per page) */
+.ft .ft-landbox{height:640px!important}
+@media (max-width:600px){.ft .ft-landbox{height:420px!important}}
+</style>
+</head>
+<body>
+<div data-root="page" style="font-family: Manrope, system-ui, sans-serif; color: #292B26; background: #F5F0E5; min-width: 0">
+<nav class="nav" style="position: relative; z-index: 50; margin-bottom: -70px; min-height: 70px; box-sizing: border-box; box-shadow: none; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px max(6vw, 24px); flex-wrap: wrap; background-color: transparent; opacity: 0.9">
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" data-act="toggle" style="width: 44px; height: 44px; border: 1px solid rgba(210,179,108,0.55); border-radius: 6px; background: transparent; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+      <div data-if="menuOpen" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5F0E5" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></div>
+      <div data-if="menuClosed"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5F0E5" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></div>
+    </button>
+    <a href="index.html" style="display: flex; align-items: center; gap: 12px">
+      <svg width="40" height="28" viewBox="0 0 44 30" aria-hidden="true"><path d="M2 26 L12 10 L17 17 L25 4 L32 14 L35 11 L42 26" fill="none" stroke="#D2B36C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M5 21 Q14 17.5 21 21 T39 21" fill="none" stroke="#F5F0E5" stroke-width="1.2" opacity="0.85"></path></svg>
+      <span class="navname" style="font-family: \'Cormorant Garamond\', Georgia, serif; font-size: 20px; letter-spacing: 0.16em; font-weight: 500">ROCKS N MIST</span>
+    </a>
+    <div class="navlinks" style="display: flex; gap: 40px; font-size: 12px; font-weight: 500; letter-spacing: 0.02em; font-family: Montserrat, sans-serif">
+      <a href="index.html">Home</a>
+      <a href="resort.html" class="on">The Resort</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn btn-gold navbook" href="index.html" style="padding: 10px 20px; border-radius: 6px; background: #D2B36C; color: #123D32; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; font-family: Montserrat, sans-serif">BOOK YOUR STAY</a>
+  </nav>
+<div data-if="menuOpen" hidden>
+  <div class="mback" aria-hidden="true" data-act="close" style="position: fixed; inset: 0; z-index: 90; background: rgba(18,30,24,0.38)"></div>
+  <div class="mmenu" role="dialog" aria-label="Menu" style="position: fixed; top: 0; left: 0; bottom: 0; z-index: 100; width: min(82vw, 340px); box-sizing: border-box; flex-direction: column; padding: 22px 28px 32px; background: #FBF4E4; box-shadow: 12px 0 40px rgba(40,30,20,0.22); overflow-y: auto">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px">
+      <a href="index.html" data-act="close" style="display: flex; align-items: center; gap: 10px; color: #123D32; text-decoration: none"><svg width="36" height="25" viewBox="0 0 44 30" aria-hidden="true"><path d="M2 26 L12 10 L17 17 L25 4 L32 14 L35 11 L42 26" fill="none" stroke="#D2B36C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M5 21 Q14 17.5 21 21 T39 21" fill="none" stroke="#80634B" stroke-width="1.2" opacity="0.85"></path></svg><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 19px; letter-spacing: 0.16em; font-weight: 500">ROCKS N MIST</span></a>
+      <button type="button" aria-label="Close menu" data-act="close" style="width: 44px; height: 44px; border: 1px solid rgba(128,99,75,0.35); border-radius: 6px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#123D32" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </div>
+    <a class="mlink" href="index.html" data-act="close">Home</a>
+    <a class="mlink on" href="resort.html" data-act="close">The Resort</a>
+    <a class="mlink" href="gallery.html" data-act="close">Gallery</a>
+    <a class="mlink" href="#contact" data-act="close">Contact</a>
+    <a class="btn btn-gold" href="index.html" data-act="close" style="margin-top: 24px; align-self: flex-start; padding: 12px 22px; border-radius: 6px; background: #D2B36C; color: #123D32; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; font-family: Montserrat, sans-serif">BOOK YOUR STAY</a>
+  </div>
+</div>
+<section class="rhero" style="position: relative; overflow: hidden; min-height: 720px; display: flex; align-items: center; padding: 70px max(6vw, 24px) 120px; background: #123D32">
+  <img class="rhero-bg" src="assets/resort-sunset.jpg" alt="Sunset over the Munnar valley, with mist below the hills" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%">
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(8,22,17,0.45) 0%, rgba(8,22,17,0.15) 70%, rgba(8,22,17,0) 100%), linear-gradient(180deg, rgba(8,22,17,0.15) 0%, rgba(8,22,17,0) 40%, rgba(8,22,17,0.35) 100%)"></div>
+  <div style="position: relative; width: 100%; max-width: 1320px; margin: 0 auto">
+    <div class="hero-in" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 26px; padding: 0; margin: 0 auto">
+      <div style="display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: 0.26em; font-weight: 600; color: #D2B36C"><span aria-hidden="true" style="width: 36px; height: 1px; background: #D2B36C"></span>THE RESORT · MUNNAR<span aria-hidden="true" style="width: 36px; height: 1px; background: #D2B36C"></span></div>
+      <h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 300; font-size: clamp(56px, 6.6vw, 104px); line-height: 0.98; color: #F5F0E5">A SPACE TO UNWIND</h1>
+      <p style="margin: 0; max-width: 440px; font-size: 18px; line-height: 1.7; color: #F5F0E5; font-family: Montserrat, sans-serif">Thoughtfully designed spaces, surrounded by nature.</p>
+    </div>
+  </div>
+</section>
+<section style="background: #E1D7B7; position: relative; overflow: hidden; padding: 140px max(6vw, 24px) 140px">
+  <svg aria-hidden="true" viewBox="0 0 1440 300" preserveAspectRatio="xMaxYMax slice" style="position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 320px; pointer-events: none">
+    <defs><linearGradient id="fadeL6" x1="0" y1="0" x2="1" y2="0"><stop offset="0.25" stop-color="#fff" stop-opacity="0"></stop><stop offset="0.8" stop-color="#fff" stop-opacity="1"></stop></linearGradient><mask id="m6"><rect width="1440" height="300" fill="url(#fadeL6)"></rect></mask></defs>
+    <g mask="url(#m6)" opacity="0.55">
+      <path d="M0 300 L0 157 L30 163 L60 160 L90 166 L120 169 L150 161 L180 150 L210 149 L240 146 L270 153 L300 142 L330 141 L360 137 L390 132 L420 124 L450 104 L480 100 L510 96 L540 92 L570 100 L600 96 L630 88 L660 85 L690 84 L720 85 L750 104 L780 97 L810 100 L840 109 L870 121 L900 121 L930 135 L960 124 L990 131 L1020 143 L1050 153 L1080 145 L1110 155 L1140 151 L1170 153 L1200 160 L1230 161 L1260 155 L1290 155 L1320 157 L1350 149 L1380 134 L1410 144 L1440 137 L1440 300 Z" fill="#CFC29A" opacity="0.55"></path>
+      <path d="M0 300 L0 177 L26 168 L52 182 L78 176 L104 188 L130 190 L156 183 L182 199 L208 198 L234 205 L260 209 L286 213 L312 220 L338 214 L364 227 L390 226 L416 230 L442 226 L468 223 L494 214 L520 219 L546 219 L572 213 L598 198 L624 207 L650 194 L676 193 L702 185 L728 185 L754 177 L780 177 L806 173 L832 168 L858 172 L884 178 L910 181 L936 170 L962 180 L988 187 L1014 181 L1040 190 L1066 192 L1092 195 L1118 208 L1144 211 L1170 208 L1196 222 L1222 216 L1248 227 L1274 220 L1300 220 L1326 216 L1352 216 L1378 219 L1404 221 L1430 218 L1440 300 Z" fill="#B8A97C" opacity="0.6"></path>
+      <path d="M1085 205 L1068 264 L1101 264 ZM1085 226 L1060 283 L1109 283 ZM1085 247 L1053 302 L1117 302 ZM1164 206 L1148 264 L1181 264 ZM1164 226 L1140 283 L1189 283 ZM1164 247 L1133 302 L1196 302 ZM1213 198 L1195 261 L1231 261 ZM1213 221 L1187 282 L1239 282 ZM1213 243 L1179 302 L1247 302 ZM1276 197 L1258 261 L1294 261 ZM1276 220 L1250 281 L1302 281 ZM1276 242 L1241 302 L1311 302 ZM1305 229 L1293 273 L1318 273 ZM1305 245 L1287 287 L1323 287 ZM1305 260 L1281 301 L1329 301 ZM1381 189 L1362 258 L1401 258 ZM1381 214 L1353 280 L1410 280 ZM1381 238 L1344 302 L1419 302 ZM1438 217 L1424 268 L1453 268 ZM1438 235 L1417 285 L1460 285 ZM1438 253 L1411 302 L1466 302 Z" fill="#978B5E" opacity="0.7"></path>
+    </g>
+  </svg>
+  <div style="position: relative; max-width: 1320px; margin: 0 auto">
+    <div class="g2 up" style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 72px; align-items: start; margin-bottom: 80px">
+      <div style="display: flex; flex-direction: column; gap: 24px"><div style="display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: 0.26em; font-weight: 600; color: #6E5440"><span aria-hidden="true" style="width: 36px; height: 1px; background: #D2B36C"></span>ON THE RIDGE</div><h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(40px, 5vw, 64px); line-height: 1.04; letter-spacing: -0.005em; color: #123D32">Wood, warmth &amp; valley views</h2></div>
+      <p style="margin: 52px 0 0; font-size: 18px; line-height: 1.85; color: #292B26; font-family: Montserrat, sans-serif">Set on a granite ridge 6 km above Munnar town, the resort is built around <b style="color: #123D32; font-weight: 600">teak and rosewood interiors</b>, wide balconies and fireplaces for the cold nights. Mornings start with <b style="color: #123D32; font-weight: 600">mist rolling through the valley</b>, evenings end by the <b style="color: #123D32; font-weight: 600">campfire</b> with Kerala dinners from our kitchen.</p>
+    </div>
+    <div class="g4 stx" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #292B26"><div style="padding: 26px 28px 26px 0; border-left: 0; padding-left: 0"><div class="cnt" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 52px; font-weight: 400; line-height: 1; color: #123D32">18</div><div style="margin-top: 10px; font-size: 14px; color: #292B26">Rooms &amp; suites</div></div><div style="padding: 26px 28px 26px 0; border-left: 1px solid #292B26; padding-left: 28px"><div class="cnt" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 52px; font-weight: 400; line-height: 1; color: #123D32">4</div><div style="margin-top: 10px; font-size: 14px; color: #292B26">Room types</div></div><div style="padding: 26px 28px 26px 0; border-left: 1px solid #292B26; padding-left: 28px"><div class="cnt" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 52px; font-weight: 400; line-height: 1; color: #123D32">1,600 m</div><div style="margin-top: 10px; font-size: 14px; color: #292B26">Above sea level</div></div><div style="padding: 26px 28px 26px 0; border-left: 1px solid #292B26; padding-left: 28px"><div class="cnt" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 52px; font-weight: 400; line-height: 1; color: #123D32">6 km</div><div style="margin-top: 10px; font-size: 14px; color: #292B26">From Munnar town</div></div></div>
+  </div>
+</section>
+<section style="background: #FBF4E4; padding: 140px max(6vw, 24px) 160px">
+  <div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 140px">
+    <div class="up" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px">
+      <div style="display: flex; flex-direction: column; gap: 22px"><div style="display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: 0.26em; font-weight: 600; color: #6E5440"><span aria-hidden="true" style="width: 36px; height: 1px; background: #D2B36C"></span>ROOMS &amp; SUITES</div><h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(40px, 5vw, 72px); line-height: 1.04; letter-spacing: -0.005em; color: #123D32">Four Rooms. Find Your Fit.</h2><p style="margin: 0; font-size: 17px; line-height: 1.7; font-family: Montserrat, sans-serif">Couples, families or groups — each room suits a different kind of Munnar trip.</p></div>
+    </div>
+    <div class="g2" style="display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 88px; align-items: center">
+      <div class=""><div class="ph rv" style="position: relative; height: 640px; border-radius: 4px">
+        <div data-picture-slot="" style="position: absolute; inset: 0; width: 100%; height: 100%; background: linear-gradient(160deg, #E4E9DE 0%, #C5D1C0 100%); color: #123D32; display: flex; align-items: flex-end; justify-content: flex-start; padding: 18px 20px; box-sizing: border-box; font-size: 12px; letter-spacing: 0.08em">Mist Suite photo</div>
+      </div></div><div class="up" style="display: flex; flex-direction: column; gap: 22px; max-width: 460px">
+        <div style="display: flex; align-items: center; justify-content: space-between; font-size: 12px; letter-spacing: 0.24em; font-weight: 600; color: #6E5440"><span>SIGNATURE</span><span>01 / 04</span></div>
+        <h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: 48px; line-height: 1.04; color: #123D32">Mist Suite</h3>
+        <p style="margin: 0; font-size: 17px; line-height: 1.7; font-family: Montserrat, sans-serif">Fireplace, bathtub &amp; valley view</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 18px 44px; padding: 22px 0; border-top: 1px solid #D9D2C1; border-bottom: 1px solid #D9D2C1">
+          <div><div style="font-size: 11px; letter-spacing: 0.22em; font-weight: 700; color: #6E5440">STARTING FROM</div><div style="margin-top: 6px; display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; font-weight: 500; color: #123D32; line-height: 1">₹9,500</span><span style="font-size: 14px; color: #292B26">/ night</span></div></div>
+          <div><div style="font-size: 11px; letter-spacing: 0.22em; font-weight: 700; color: #6E5440">BEST FOR</div><div style="margin-top: 10px; font-size: 15px; color: #292B26">Couples · Honeymoon · Special occasions</div></div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin-top: 6px"><a class="btn btn-gold" href="index.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; border-radius: 6px; background: #D2B36C; color: #123D32; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 0.12em">BOOK NOW</a><a class="tl" href="gallery.html" style="color: #123D32; font-weight: 600; font-size: 15px">View photos <span class="ar" aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+    <div class="g2" style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 88px; align-items: center">
+      <div class="up" style="display: flex; flex-direction: column; gap: 22px; max-width: 460px">
+        <div style="display: flex; align-items: center; justify-content: space-between; font-size: 12px; letter-spacing: 0.24em; font-weight: 600; color: #6E5440"><span>PREMIUM</span><span>02 / 04</span></div>
+        <h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: 48px; line-height: 1.04; color: #123D32">Valley View Deluxe</h3>
+        <p style="margin: 0; font-size: 17px; line-height: 1.7; font-family: Montserrat, sans-serif">Private balcony over the clouds</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 18px 44px; padding: 22px 0; border-top: 1px solid #D9D2C1; border-bottom: 1px solid #D9D2C1">
+          <div><div style="font-size: 11px; letter-spacing: 0.22em; font-weight: 700; color: #6E5440">STARTING FROM</div><div style="margin-top: 6px; display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; font-weight: 500; color: #123D32; line-height: 1">₹6,500</span><span style="font-size: 14px; color: #292B26">/ night</span></div></div>
+          <div><div style="font-size: 11px; letter-spacing: 0.22em; font-weight: 700; color: #6E5440">BEST FOR</div><div style="margin-top: 10px; font-size: 15px; color: #292B26">Couples · Solo travellers · Short stays</div></div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin-top: 6px"><a class="btn btn-gold" href="index.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; border-radius: 6px; background: #D2B36C; color: #123D32; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 0.12em">BOOK NOW</a><a class="tl" href="gallery.html" style="color: #123D32; font-weight: 600; font-size: 15px">View photos <span class="ar" aria-hidden="true">→</span></a></div>
+      </div><div class="ord"><div class="ph rv" style="position: relative; height: 560px; border-radius: 4px">
+        <div data-picture-slot="" style="position: absolute; inset: 0; width: 100%; height: 100%; background: linear-gradient(160deg, #E4E9DE 0%, #C5D1C0 100%); color: #123D32; display: flex; align-items: flex-end; justify-content: flex-start; padding: 18px 20px; box-sizing: border-box; font-size: 12px; letter-spacing: 0.08em">Deluxe room photo</div>
+      </div></div>
+    </div>
+    <div class="g2" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: start">
+      <div style="display: flex; flex-direction: column; gap: 30px; margin-top: 0">
+        <div class="ph rv" style="position: relative; height: 460px; border-radius: 4px">
+        <div data-picture-slot="" style="position: absolute; inset: 0; width: 100%; height: 100%; background: linear-gradient(160deg, #E4E9DE 0%, #C5D1C0 100%); color: #123D32; display: flex; align-items: flex-end; justify-content: flex-start; padding: 18px 20px; box-sizing: border-box; font-size: 12px; letter-spacing: 0.08em">Cottage photo</div>
+      </div>
+        <div class="up" style="display: flex; flex-direction: column; gap: 18px">
+          <div style="display: flex; align-items: center; justify-content: space-between; font-size: 12px; letter-spacing: 0.24em; font-weight: 600; color: #6E5440"><span>RETREAT</span><span>03 / 04</span></div>
+          <h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: 42px; line-height: 1.05; color: #123D32">Cliffside Cottage</h3>
+          <p style="margin: 0; font-size: 17px; line-height: 1.7; font-family: Montserrat, sans-serif">Standalone cottage on the ridge</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 18px 44px; padding: 22px 0; border-top: 1px solid #D9D2C1; border-bottom: 1px solid #D9D2C1">
+          <div><div style="font-size: 11px; letter-spacing: 0.22em; font-weight: 700; color: #6E5440">STARTING FROM</div><div style="margin-top: 6px; display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; font-weight: 500; color: #123D32; line-height: 1">₹8,000</span><span style="font-size: 14px; color: #292B26">/ night</span></div></div>
+          <div><div style="font-size: 11px; letter-spacing: 0.22em; font-weight: 700; color: #6E5440">BEST FOR</div><div style="margin-top: 10px; font-size: 15px; color: #292B26">Couples · Leisure stays · Remote work</div></div>
+        </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin-top: 4px"><a class="btn btn-gold" href="index.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; border-radius: 6px; background: #D2B36C; color: #123D32; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 0.12em">BOOK NOW</a><a class="tl" href="gallery.html" style="color: #123D32; font-weight: 600; font-size: 15px">View photos <span class="ar" aria-hidden="true">→</span></a></div>
+        </div>
+      </div><div style="display: flex; flex-direction: column; gap: 30px; margin-top: 140px">
+        <div class="ph rv" style="position: relative; height: 460px; border-radius: 4px">
+        <div data-picture-slot="" style="position: absolute; inset: 0; width: 100%; height: 100%; background: linear-gradient(160deg, #E4E9DE 0%, #C5D1C0 100%); color: #123D32; display: flex; align-items: flex-end; justify-content: flex-start; padding: 18px 20px; box-sizing: border-box; font-size: 12px; letter-spacing: 0.08em">Family Suite photo</div>
+      </div>
+        <div class="up" style="display: flex; flex-direction: column; gap: 18px">
+          <div style="display: flex; align-items: center; justify-content: space-between; font-size: 12px; letter-spacing: 0.24em; font-weight: 600; color: #6E5440"><span>FAMILY</span><span>04 / 04</span></div>
+          <h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: 42px; line-height: 1.05; color: #123D32">Family Suite</h3>
+          <p style="margin: 0; font-size: 17px; line-height: 1.7; font-family: Montserrat, sans-serif">Two bedrooms, one big view</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 18px 44px; padding: 22px 0; border-top: 1px solid #D9D2C1; border-bottom: 1px solid #D9D2C1">
+          <div><div style="font-size: 11px; letter-spacing: 0.22em; font-weight: 700; color: #6E5440">STARTING FROM</div><div style="margin-top: 6px; display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; font-weight: 500; color: #123D32; line-height: 1">₹11,000</span><span style="font-size: 14px; color: #292B26">/ night</span></div></div>
+          <div><div style="font-size: 11px; letter-spacing: 0.22em; font-weight: 700; color: #6E5440">BEST FOR</div><div style="margin-top: 10px; font-size: 15px; color: #292B26">Families · Groups of 4–5 · Long weekends</div></div>
+        </div>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin-top: 4px"><a class="btn btn-gold" href="index.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; border-radius: 6px; background: #D2B36C; color: #123D32; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 0.12em">BOOK NOW</a><a class="tl" href="gallery.html" style="color: #123D32; font-weight: 600; font-size: 15px">View photos <span class="ar" aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section style="background: #FBF4E4; position: relative; overflow: hidden; padding: 140px max(6vw, 24px)">
+  <svg aria-hidden="true" viewBox="0 0 1440 300" preserveAspectRatio="xMaxYMax slice" style="position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 320px; pointer-events: none">
+    <defs><linearGradient id="fadeL2" x1="0" y1="0" x2="1" y2="0"><stop offset="0.25" stop-color="#fff" stop-opacity="0"></stop><stop offset="0.8" stop-color="#fff" stop-opacity="1"></stop></linearGradient><mask id="m2"><rect width="1440" height="300" fill="url(#fadeL2)"></rect></mask></defs>
+    <g mask="url(#m2)" opacity="0.55">
+      <path d="M0 300 L0 125 L30 125 L60 135 L90 136 L120 141 L150 157 L180 163 L210 149 L240 163 L270 165 L300 150 L330 160 L360 150 L390 155 L420 148 L450 153 L480 138 L510 127 L540 128 L570 118 L600 113 L630 119 L660 100 L690 99 L720 100 L750 103 L780 84 L810 91 L840 86 L870 84 L900 89 L930 88 L960 103 L990 99 L1020 112 L1050 108 L1080 115 L1110 137 L1140 142 L1170 146 L1200 136 L1230 152 L1260 152 L1290 161 L1320 159 L1350 162 L1380 163 L1410 157 L1440 154 L1440 300 Z" fill="#CFC29A" opacity="0.55"></path>
+      <path d="M0 300 L0 184 L26 183 L52 174 L78 180 L104 173 L130 175 L156 180 L182 175 L208 184 L234 182 L260 191 L286 194 L312 194 L338 193 L364 208 L390 211 L416 209 L442 208 L468 217 L494 222 L520 215 L546 229 L572 218 L598 225 L624 225 L650 223 L676 217 L702 207 L728 211 L754 201 L780 196 L806 195 L832 188 L858 191 L884 187 L910 182 L936 173 L962 175 L988 176 L1014 172 L1040 175 L1066 179 L1092 174 L1118 179 L1144 189 L1170 188 L1196 194 L1222 193 L1248 200 L1274 211 L1300 205 L1326 221 L1352 219 L1378 217 L1404 227 L1430 223 L1440 300 Z" fill="#B8A97C" opacity="0.6"></path>
+      <path d="M1100 199 L1083 262 L1118 262 ZM1100 222 L1075 282 L1126 282 ZM1100 244 L1067 302 L1134 302 ZM1111 180 L1089 255 L1132 255 ZM1111 207 L1080 278 L1141 278 ZM1111 233 L1070 302 L1151 302 ZM1137 184 L1117 256 L1158 256 ZM1137 209 L1107 279 L1167 279 ZM1137 235 L1098 302 L1176 302 ZM1191 212 L1175 267 L1206 267 ZM1191 231 L1168 284 L1213 284 ZM1191 251 L1161 302 L1221 302 ZM1222 219 L1207 269 L1236 269 ZM1222 237 L1201 285 L1242 285 ZM1222 255 L1194 302 L1249 302 ZM1235 231 L1223 274 L1247 274 ZM1235 246 L1217 288 L1253 288 ZM1235 261 L1212 301 L1258 301 ZM1289 247 L1280 280 L1298 280 ZM1289 259 L1276 291 L1303 291 ZM1289 271 L1272 301 L1307 301 ZM1298 248 L1289 280 L1307 280 ZM1298 260 L1285 291 L1311 291 ZM1298 271 L1281 301 L1316 301 ZM1298 217 L1284 269 L1313 269 ZM1298 236 L1277 285 L1320 285 ZM1298 254 L1271 302 L1326 302 ZM1321 228 L1308 273 L1334 273 ZM1321 244 L1303 287 L1340 287 ZM1321 260 L1297 301 L1345 301 ZM1345 223 L1331 271 L1358 271 ZM1345 240 L1325 286 L1365 286 ZM1345 257 L1319 302 L1371 302 ZM1381 188 L1361 257 L1401 257 ZM1381 212 L1352 280 L1410 280 ZM1381 237 L1343 302 L1419 302 ZM1421 213 L1406 267 L1436 267 ZM1421 232 L1399 284 L1443 284 ZM1421 251 L1392 302 L1450 302 ZM1424 211 L1408 266 L1440 266 ZM1424 230 L1401 284 L1447 284 ZM1424 250 L1394 302 L1454 302 Z" fill="#978B5E" opacity="0.7"></path>
+    </g>
+  </svg>
+  <div class="g2" style="position: relative; max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 96px; align-items: start">
+    <div style="display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: 0.26em; font-weight: 600; color: #6E5440"><span aria-hidden="true" style="width: 36px; height: 1px; background: #D2B36C"></span>AT THE RESORT</div><h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(40px, 5vw, 60px); line-height: 1.04; letter-spacing: -0.005em; color: #123D32">Everything for a slow stay</h2>
+      <div class="ph rv" style="position: relative; height: 420px; border-radius: 4px; margin-top: 24px">
+        <div data-picture-slot="" style="position: absolute; inset: 0; width: 100%; height: 100%; background: linear-gradient(160deg, #E4E9DE 0%, #C5D1C0 100%); color: #123D32; display: flex; align-items: flex-end; justify-content: flex-start; padding: 18px 20px; box-sizing: border-box; font-size: 12px; letter-spacing: 0.08em">Resort lounge photo</div>
+      </div>
+    </div>
+    <div class="up" style="border-top: 1px solid #C3CEBE; margin-top: 0; align-self: center"><div style="display: flex; align-items: center; gap: 20px; padding: 24px 0; border-bottom: 1px solid #C3CEBE">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#80634B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l6-10 4 6 3-4 5 8zM16 7a2 2 0 1 0 0-.01"></path></svg>
+          <div style="flex: 1; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; color: #123D32">Valley-view balconies</div>
+          <div style="font-size: 14px; color: #292B26; text-align: right">In every room</div>
+        </div><div style="display: flex; align-items: center; gap: 20px; padding: 24px 0; border-bottom: 1px solid #C3CEBE">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#80634B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6 1.5 1 2 2 2 3 1-2 1-4 1-7zM4 21h16"></path></svg>
+          <div style="flex: 1; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; color: #123D32">Campfire evenings</div>
+          <div style="font-size: 14px; color: #292B26; text-align: right">Nightly, weather permitting</div>
+        </div><div style="display: flex; align-items: center; gap: 20px; padding: 24px 0; border-bottom: 1px solid #C3CEBE">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#80634B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 3c-2 1-3 3-3 6v4h3v8"></path></svg>
+          <div style="flex: 1; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; color: #123D32">In-house restaurant</div>
+          <div style="font-size: 14px; color: #292B26; text-align: right">Kerala &amp; North Indian</div>
+        </div><div style="display: flex; align-items: center; gap: 20px; padding: 24px 0; border-bottom: 1px solid #C3CEBE">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#80634B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM15.5 8.5l-2 5-5 2 2-5z"></path></svg>
+          <div style="flex: 1; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; color: #123D32">Guided treks</div>
+          <div style="font-size: 14px; color: #292B26; text-align: right">Ridge &amp; tea-estate trails</div>
+        </div><div style="display: flex; align-items: center; gap: 20px; padding: 24px 0; border-bottom: 1px solid #C3CEBE">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#80634B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"></path></svg>
+          <div style="flex: 1; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; color: #123D32">Wi-Fi</div>
+          <div style="font-size: 14px; color: #292B26; text-align: right">Across the property</div>
+        </div><div style="display: flex; align-items: center; gap: 20px; padding: 24px 0; border-bottom: 1px solid #C3CEBE">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#80634B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM10 17V7h3a3 3 0 0 1 0 6h-3"></path></svg>
+          <div style="flex: 1; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; color: #123D32">Free parking</div>
+          <div style="font-size: 14px; color: #292B26; text-align: right">Cars &amp; tempo travellers</div>
+        </div></div>
+  </div>
+</section>
+<section class="cta-hero" style="background: #123D32; color: #F5F0E5; height: 522px; position: relative; overflow: hidden">
+  <img class="cta-bg" src="assets/misty-peaks-sunrise.jpg" alt="Golden sunrise over misty mountain peaks" style="position: absolute; left: 0; top: -30%; width: 100%; height: 160%; object-fit: cover; object-position: center 40%">
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(8,22,17,0.62) 0%, rgba(8,22,17,0.35) 45%, rgba(8,22,17,0.05) 80%)"></div>
+  <div class="g2" style="position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch">
+    <div class="up" style="padding: 120px max(6vw, 24px); display: flex; flex-direction: column; justify-content: center; gap: 26px">
+      <div style="display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: 0.26em; font-weight: 600; color: #D2B36C"><span aria-hidden="true" style="width: 36px; height: 1px; background: #D2B36C"></span>PLAN YOUR STAY</div>
+      <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(40px, 5vw, 64px); line-height: 1.04; letter-spacing: -0.005em; color: #F5F0E5">Ready for the mist?</h2>
+      <p style="margin: 0; max-width: 440px; font-size: 18px; line-height: 1.7; color: #DCE3D5; font-family: Montserrat, sans-serif">Pick your dates and we'll hold the room with the best view we have.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px"><a class="btn btn-gold" href="index.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 11px 22px; border-radius: 6px; background: #D2B36C; color: #123D32; text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: 0.12em">BOOK NOW</a><a class="btn btn-lineg" href="#contact" style="display: inline-flex; align-items: center; gap: 10px; padding: 11px 22px; border-radius: 6px; border: 1px solid #D2B36C; color: #F5F0E5; text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: 0.12em">ENQUIRE</a></div>
+    </div>
+  </div>
+</section>
+<footer id="contact" class="ft" data-tall="true" data-root="footer" style="font-family: Manrope, system-ui, sans-serif; color: #F5F0E5; background: #013824; min-width: 0">
+
+  <!-- Misty Munnar landscape (supplied image), fading into the footer green -->
+  <div class="ft-landbox" aria-hidden="true" style="position: relative; height: 540px; overflow: hidden">
+    <img class="ft-land" src="assets/footer-landscape.jpg" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top">
+  </div>
+
+  <div style="position: relative; margin-top: -250px; padding: 0 max(5vw,20px) 56px; display: flex; flex-direction: column; align-items: center; text-align: center">
+    <a class="fr" href="index.html" aria-label="Rocks N Mist home" style="--i: 0; display: flex; flex-direction: column; align-items: center; gap: 12px">
+      <svg width="84" height="56" viewBox="0 0 44 30" aria-hidden="true"><path d="M2 26 L12 10 L17 17 L25 4 L32 14 L35 11 L42 26" fill="none" stroke="#D2B36C" stroke-width="1.4" stroke-linejoin="round"/><path d="M5 21 Q14 17.5 21 21 T39 21" fill="none" stroke="#F5F0E5" stroke-width="1.1" opacity="0.85"/></svg>
+      <span style="font-family: 'Cormorant Garamond', serif; font-size: 40px; letter-spacing: 0.16em; font-weight: 500; line-height: 1">ROCKS N MIST</span>
+      <span style="font-size: 12px; letter-spacing: 0.32em; color: #D2B36C; font-weight: 600">RESORT &amp; HOMESTAY</span>
+    </a>
+
+    <div class="fr" style="--i: 1; display: flex; gap: 14px; margin-top: 36px">
+        <a class="soc" href="https://facebook.com" aria-label="Facebook" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(210,179,108,0.55); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5F0E5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M15 4h-2.5A3.5 3.5 0 0 0 9 7.5V10H7v3h2v8h3v-8h2.5l.5-3H12V7.8c0-.5.3-.8.8-.8H15z"/></svg></a>
+        <a class="soc" href="https://instagram.com" aria-label="Instagram" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(210,179,108,0.55); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5F0E5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="#F5F0E5"/></svg></a>
+        <a class="soc" href="https://youtube.com" aria-label="YouTube" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(210,179,108,0.55); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5F0E5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/></svg></a>
+        <a class="soc" href="https://wa.me/919847000000" aria-label="WhatsApp" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(210,179,108,0.55); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5F0E5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg></a>
+    </div>
+
+    <p class="fr" style="--i: 2; margin: 32px 0 0; font-family: 'Cormorant Garamond', serif; font-size: 26px; letter-spacing: 0.12em; font-weight: 500">ROCKS N MIST MUNNAR</p>
+    <p class="fr" style="--i: 3; margin: 10px 0 0; font-size: 15px; color: #CFDDD5">Copyright 2026 Rocks N Mist Munnar <span aria-hidden="true" style="color: #D2B36C; margin: 0 8px">|</span> All Rights Reserved</p>
+
+    <div class="ft-rule" style="--i: 4; width: 64px; height: 1px; background: rgba(210,179,108,0.6); margin: 34px 0 22px"></div>
+  </div>
+</footer>
+</div>
+<helmet><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;display=swap"></helmet>
+<script>
+/* small stand-in for the design tool's component base class */
+class DCLogic { constructor() { this.props = {}; this.state = {}; } setState(o) { Object.assign(this.state, o); } }
+</script>
+<script>
+{
+class Component extends DCLogic {
+  initMotion(root) {
+    if (!root) { if (this.stopMotion) this.stopMotion(); return; }
+    if (this._root === root) return;
+    this._root = root;
+    const win = root.ownerDocument && root.ownerDocument.defaultView;
+    const doc = root.ownerDocument;
+    // remember the page chosen in this tab, so a reload returns to it (a new tab still opens on Home)
+    if (win && !this._pageMemo) {
+      this._pageMemo = true;
+      const KEY = 'rnm-current-page', PAGES = ['index.html', 'resort.html', 'gallery.html'];
+      const save = (v) => { try { win.sessionStorage.setItem(KEY, v); } catch (e) {} };
+      root.addEventListener('click', (e) => {
+        const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        const href = a ? (a.getAttribute('href') || '').split('#')[0] : '';
+        if (PAGES.indexOf(href) !== -1) save(href);
+      }, true);
+    }
+    if (!win || !win.IntersectionObserver) return;
+    if (win.matchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    root.classList.add('rm-motion');
+    const all = (sel) => Array.prototype.slice.call(root.querySelectorAll(sel));
+    const fmt = (n) => n.toLocaleString('en-IN');
+
+    // photo frames; stagger frames that share a grid or row
+    // frames in grids and rows keep their place (no overlap); lone frames drift gently
+    const DRIFT = [18, -14, 20, -16];
+    const frames = all('.ph').filter((ph) => !ph.closest('.rhero')).map((ph, i) => ({ ph: ph, img: ph.querySelector(':scope > [data-picture-slot]'), drift: ph.closest('.gal, .g4') ? 0 : DRIFT[i % DRIFT.length] })).filter((f) => f.img);
+    frames.forEach((f) => {
+      const group = f.ph.closest('.g4, .gal, .g2');
+      if (!group) return;
+      const peers = Array.prototype.slice.call(group.querySelectorAll('.ph'));
+      f.ph.style.setProperty('--d', (Math.max(0, peers.indexOf(f.ph)) * 160) + 'ms');
+    });
+    // text blocks drift a little, at their own speed
+    const texts = all('.up').filter((el) => !el.closest('.cta-hero')).map((el, i) => ({ el: el, drift: i % 2 ? -18 : 22 }));
+
+    const hero = root.querySelector('.herokb');
+    // Rooms page hero (a gentler version of the home page hero)
+    const rHero = root.querySelector('.rhero');
+    // "Ready for the mist?" section: the same scroll animation as the header
+    const cHero = root.querySelector('.cta-hero');
+    const cImg = cHero ? cHero.querySelector('.cta-bg') : null;
+    const cCopy = cHero ? cHero.querySelector('.up') : null;
+    const cEyebrow = cCopy ? cCopy.firstElementChild : null;
+    const cTitle = cCopy ? cCopy.querySelector('h2') : null;
+    const cText = cTitle ? cTitle.nextElementSibling : null;
+    const cBtns = cText ? cText.nextElementSibling : null;
+    const rCopy = rHero ? rHero.querySelector('.hero-in') : null;
+    const rEyebrow = rCopy ? rCopy.firstElementChild : null;
+    const rTitle = rCopy ? rCopy.querySelector('h1') : null;
+    const rText = rTitle ? rTitle.nextElementSibling : null;
+    const rImg = rHero ? rHero.querySelector('.rhero-bg') : null;
+    let rY = Math.max(0, win.scrollY || 0);
+    const heroCopy = hero ? hero.parentElement.querySelector('.hero-in') : null;
+
+    const counters = all('.cnt').map((el) => {
+      const m = (el.textContent || '').match(/^(\D*)([\d,]+)(.*)$/);
+      return m ? { el: el, pre: m[1], n: parseInt(m[2].replace(/,/g, ''), 10), suf: m[3], run: 0 } : null;
+    }).filter(Boolean);
+    const countUp = (c) => {
+      const id = ++c.run, t0 = win.performance.now(), dur = 1800;
+      const step = (t) => {
+        if (id !== c.run) return;
+        const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        c.el.textContent = c.pre + fmt(Math.round(c.n * e)) + c.suf;
+        if (k < 1) win.requestAnimationFrame(step);
+      };
+      win.requestAnimationFrame(step);
+    };
+
+    // reveal once, the first time each element comes into view
+    const io = new win.IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        const el = en.target;
+        const c = counters.find((x) => x.el === el);
+        if (en.isIntersecting && en.intersectionRatio >= 0.12) {
+          el.classList.add('is-in');
+          io.unobserve(el);
+          if (c) countUp(c);
+        }
+      });
+    }, { threshold: [0, 0.12] });
+    all('.rv, .ph').forEach((el) => io.observe(el));
+    counters.forEach((c) => { c.el.textContent = c.pre + fmt(0) + c.suf; io.observe(c.el); });
+
+    // parallax, layered at different speeds
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const vh = win.innerHeight || 800;
+      // photos in the page stay put while scrolling (only the header and footer photos move)
+      texts.forEach((t) => {
+        const r = t.el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);
+        t.el.style.setProperty('translate', '0 ' + (p * t.drift).toFixed(1) + 'px');
+      });
+      if (cHero) {
+        const r = cHero.getBoundingClientRect();
+        if (r.bottom > -100 && r.top < vh + 100) {
+          const mob = (win.innerWidth || 1200) < 760 ? 0.6 : 1;
+          const ease = (t) => 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 2);
+          const px = (el, ty, sc, op) => {
+            if (!el) return;
+            el.style.setProperty('translate', '0 ' + ty.toFixed(1) + 'px');
+            if (sc !== null) el.style.setProperty('scale', sc.toFixed(4));
+            if (op !== null) el.style.setProperty('opacity', Math.max(0, Math.min(1, op)).toFixed(3));
+          };
+          // photo drifts slowly behind the section (kept within its spare edge)
+          const lim = r.height * 0.28;
+          px(cImg, Math.max(-lim, Math.min(lim, -(r.top + r.height / 2 - vh / 2) * 0.34 * (mob < 1 ? 0.8 : 1))), null, null);
+          // the text stays still
+        }
+      }
+      if (rHero) {
+        const target = Math.max(0, win.scrollY || 0);
+        rY += (target - rY) * 0.14;
+        if (Math.abs(target - rY) < 0.3) rY = target;
+        else if (!raf) raf = win.requestAnimationFrame(update);
+        const y = rY;
+        const mob = (win.innerWidth || 1200) < 760 ? 0.6 : 1;  // calmer on phones
+        if (y < vh * 1.6) {
+          const px = (el, ty, sc, op) => {
+            if (!el) return;
+            el.style.setProperty('translate', '0 ' + ty.toFixed(1) + 'px');
+            if (sc !== null) el.style.setProperty('scale', sc.toFixed(4));
+            if (op !== null) el.style.setProperty('opacity', Math.max(0, Math.min(1, op)).toFixed(3));
+          };
+          const ease = (t) => 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 2);
+          // background photo rises slowly behind the page (about a third gentler than Home)
+          px(rImg, y * 0.34, null, null);
+          // heading first, gently rising and growing a touch; then the line under it
+          px(rEyebrow, -y * 0.3 * mob, null, 1 - y / 480);
+          px(rTitle, -y * 0.4 * mob, 1 + ease(y / 600) * 0.09 * mob, 1 - y / 620);
+          const t2 = Math.max(0, y - 60);
+          px(rText, -t2 * 0.31 * mob, null, 1 - t2 / 520);
+        }
+      }
+      if (hero) {
+        const y = Math.max(0, win.scrollY || 0);
+        if (y < vh * 1.6) {
+          hero.style.setProperty('translate', '0 ' + (y * 0.45).toFixed(1) + 'px');
+          if (heroCopy) {
+            heroCopy.style.setProperty('translate', '0 ' + (y * 0.25).toFixed(1) + 'px');
+            heroCopy.style.setProperty('filter', 'opacity(' + Math.max(0, 1 - y / 560).toFixed(3) + ')');
+          }
+        }
+      }
+    };
+    const onScroll = () => { if (!glide) target = win.scrollY; if (!raf) raf = win.requestAnimationFrame(update); };
+
+    // gentle glide for mouse-wheel scrolling
+    let target = win.scrollY, cur = win.scrollY, glide = 0;
+    const tick = () => {
+      cur += (target - cur) * 0.085;
+      if (Math.abs(target - cur) < 0.5) { cur = target; win.scrollTo({ top: cur, behavior: 'instant' }); glide = 0; return; }
+      win.scrollTo({ top: cur, behavior: 'instant' });
+      glide = win.requestAnimationFrame(tick);
+    };
+    const onWheel = (e) => {
+      if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      const se = doc.scrollingElement || doc.documentElement;
+      const max = se.scrollHeight - win.innerHeight;
+      if (max <= 0) return;
+      e.preventDefault();
+      const unit = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? win.innerHeight : 1;
+      if (!glide) { cur = win.scrollY; target = cur; }
+      target = Math.max(0, Math.min(max, target + e.deltaY * unit));
+      if (!glide) glide = win.requestAnimationFrame(tick);
+    };
+
+    win.addEventListener('scroll', onScroll, { passive: true });
+    win.addEventListener('resize', onScroll);
+    win.addEventListener('wheel', onWheel, { passive: false });
+    update();
+    this.stopMotion = () => {
+      win.removeEventListener('scroll', onScroll);
+      win.removeEventListener('resize', onScroll);
+      win.removeEventListener('wheel', onWheel);
+      io.disconnect();
+      if (raf) win.cancelAnimationFrame(raf);
+      if (glide) win.cancelAnimationFrame(glide);
+    };
+  }
+  componentWillUnmount() { if (this.stopMotion) this.stopMotion(); }
+
+  renderVals() {
+    return {
+      menuOpen: !!(this.state && this.state.menu),
+      menuClosed: !(this.state && this.state.menu),
+      menuExpanded: (this.state && this.state.menu) ? 'true' : 'false',
+      menuLabel: (this.state && this.state.menu) ? 'Close menu' : 'Open menu',
+      toggleMenu: () => this.setState({ menu: !(this.state && this.state.menu) }),
+      closeMenu: () => this.setState({ menu: false }),
+      setRoot: this.setRoot || (this.setRoot = (el) => this.initMotion(el)),};
+  }
+}
+  const c = new Component(); c.initMotion(document.querySelector('[data-root="page"]'));
+}
+</script>
+<script>
+{
+class Component extends DCLogic {
+  initEntrance(root) {
+    if (!root) { if (this.stopEntrance) this.stopEntrance(); return; }
+    if (this._root === root) return;
+    this._root = root;
+    const win = root.ownerDocument && root.ownerDocument.defaultView;
+    if (!win || !win.IntersectionObserver) return;
+    if (win.matchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    root.classList.add('ft-motion');
+    const land = root.querySelector('.ft-land');
+    // reveal once, as the top of the footer comes into view
+    const io = new win.IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { root.classList.add('ft-in'); io.disconnect(); }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+    io.observe(root);
+    // barely-there parallax on the landscape
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      if (!land) return;
+      const r = root.getBoundingClientRect(), vh = win.innerHeight || 800;
+      if (r.top > vh || r.bottom < 0) return;
+      const p = Math.max(-1, Math.min(1, (r.top - vh / 2) / vh));
+      land.style.setProperty('translate', '0 ' + (p * 6).toFixed(1) + 'px');
+    };
+    const onScroll = () => { if (!raf) raf = win.requestAnimationFrame(update); };
+    win.addEventListener('scroll', onScroll, { passive: true });
+    win.addEventListener('resize', onScroll);
+    update();
+    this.stopEntrance = () => {
+      win.removeEventListener('scroll', onScroll);
+      win.removeEventListener('resize', onScroll);
+      io.disconnect();
+      if (raf) win.cancelAnimationFrame(raf);
+    };
+  }
+  componentWillUnmount() { if (this.stopEntrance) this.stopEntrance(); }
+  renderVals() {
+    return { tall: this.props.tallTop ? 'true' : 'false', setRoot: this.setRoot || (this.setRoot = (el) => this.initEntrance(el)) };
+  }
+}
+  const f = new Component(); f.initEntrance(document.querySelector('[data-root="footer"]'));
+}
+</script>
+<script>
+/* side menu: open, close, Escape key */
+(function () {
+  var opened = false;
+  function set(v) {
+    opened = v;
+    document.querySelectorAll('[data-if="menuOpen"]').forEach(function (e) { e.hidden = !v; });
+    document.querySelectorAll('[data-if="menuClosed"]').forEach(function (e) { e.hidden = v; });
+    document.querySelectorAll('[data-act="toggle"]').forEach(function (b) {
+      b.setAttribute('aria-expanded', v ? 'true' : 'false');
+      b.setAttribute('aria-label', v ? 'Close menu' : 'Open menu');
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!t) return;
+    if (t.getAttribute('data-act') === 'toggle') set(!opened); else set(false);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && opened) set(false); });
+})();
+</script>
+</body>
+</html>
