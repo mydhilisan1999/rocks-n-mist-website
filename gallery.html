@@ -46,6 +46,16 @@ html{scroll-padding-top:0px}
 .rm-motion .ph.is-in>[data-picture-slot]{scale:1}
 .rm-motion .ph{will-change:translate}
 .rm-motion .herokb{will-change:translate}
+/* loading screen */
+.rnm-loader{position:fixed;inset:0;z-index:9999;background:#123D32;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;transition:opacity .7s ease,visibility .7s;animation:rnmLoadSafety .6s ease 6s forwards}
+.rnm-loader.is-done{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes rnmLoadSafety{to{opacity:0;visibility:hidden}}
+.rnm-loader path{stroke-dasharray:80;stroke-dashoffset:80;animation:rnmDraw 1.2s cubic-bezier(.65,0,.35,1) .1s forwards}
+@keyframes rnmDraw{to{stroke-dashoffset:0}}
+.rnm-loader .ln{opacity:0;animation:rnmLn .9s cubic-bezier(.2,.7,.2,1) var(--ld,.55s) forwards}
+@keyframes rnmLn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:600px){.rnm-loader svg{width:76px;height:52px}.rnm-loader .ln:first-of-type{font-size:28px}}
+@media (prefers-reduced-motion: reduce){.rnm-loader path{stroke-dashoffset:0}.rnm-loader .ln{opacity:1}}
 .rm-motion .rhero-bg,.rm-motion .cta-bg{will-change:translate;backface-visibility:hidden}
 /* phones: the header moves with the browser's own scrolling (no script), so it stays smooth */
 @supports (animation-timeline: scroll()){
@@ -132,6 +142,12 @@ body{margin:0}
 </head>
 <body>
 <div data-root="page" style="font-family: Manrope, system-ui, sans-serif; color: #292B26; background: #F5F0E5; min-width: 0">
+<!-- loading screen: the logo, shown while the page loads -->
+<div class="rnm-loader" role="status" aria-label="Loading Rocks N Mist">
+  <svg width="96" height="66" viewBox="0 0 44 30" aria-hidden="true"><path d="M2 26 L12 10 L17 17 L25 4 L32 14 L35 11 L42 26" fill="none" stroke="#D2B36C" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"></path></svg>
+  <span class="ln" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; letter-spacing: 0.16em; font-weight: 500; line-height: 1; color: #F5F0E5">ROCKS N MIST</span>
+  <span class="ln" style="--ld: .75s; font-family: Montserrat, sans-serif; font-size: 11px; letter-spacing: 0.32em; font-weight: 600; color: #D2B36C">PRIVATE VILLA · MUNNAR</span>
+</div>
 <nav class="nav" style="position: relative; z-index: 50; margin-bottom: -72px; min-height: 72px; box-sizing: border-box; box-shadow: none; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px max(6vw, 24px); flex-wrap: wrap; background-color: transparent; opacity: 0.9">
     <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" data-act="toggle" style="width: 44px; height: 44px; border: 1px solid rgba(210,179,108,0.55); border-radius: 6px; background: transparent; align-items: center; justify-content: center; cursor: pointer; padding: 0">
       <div data-if="menuOpen" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5F0E5" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></div>
@@ -285,6 +301,17 @@ class Component extends DCLogic {
     this._root = root;
     const win = root.ownerDocument && root.ownerDocument.defaultView;
     const doc = root.ownerDocument;
+    // loading screen: keep the logo up until the page has loaded (and at least long enough to see it), then fade it away
+    const loader = root.querySelector('.rnm-loader');
+    if (loader && win && !loader._wired) {
+      loader._wired = true;
+      const shownAt = Date.now();
+      const hide = () => {
+        const wait = Math.max(0, 1900 - (Date.now() - shownAt));
+        win.setTimeout(() => { loader.classList.add('is-done'); win.setTimeout(() => { if (loader.parentNode) loader.parentNode.removeChild(loader); }, 800); }, wait);
+      };
+      if (doc.readyState === 'complete') hide(); else win.addEventListener('load', hide, { once: true });
+    }
     // remember the page chosen in this tab, so a reload returns to it (a new tab still opens on Home)
     if (win && !this._pageMemo) {
       this._pageMemo = true;
