@@ -44,6 +44,7 @@ html{scroll-padding-top:0px}
 .rm-motion .ph.is-in>[data-picture-slot]{scale:1}
 .rm-motion .ph{will-change:translate}
 .rm-motion .herokb{will-change:translate}
+.rm-motion .rhero-bg,.rm-motion .cta-bg{will-change:translate;backface-visibility:hidden}
 .burger{display:inline-flex}
 .mmenu{display:flex}
 @media (max-width:960px){.burger{display:inline-flex}.mmenu{display:flex}}
@@ -431,10 +432,18 @@ class Component extends DCLogic {
     counters.forEach((c) => { c.el.textContent = c.pre + fmt(0) + c.suf; io.observe(c.el); });
 
     // parallax, layered at different speeds
+    // phones: follow the finger exactly and ignore the address bar resizing the screen, so nothing jumps
+    const phone = () => (win.matchMedia && win.matchMedia('(pointer: coarse)').matches) || (win.innerWidth || 1200) < 760;
+    let stableVH = win.innerHeight || 800, stableW = win.innerWidth || 0;
+    const viewH = () => {
+      const w = win.innerWidth || 0;
+      if (!phone() || w !== stableW) { stableVH = win.innerHeight || 800; stableW = w; }
+      return stableVH;
+    };
     let raf = 0;
     const update = () => {
       raf = 0;
-      const vh = win.innerHeight || 800;
+      const vh = viewH();
       // photos in the page stay put while scrolling (only the header and footer photos move)
       texts.forEach((t) => {
         const r = t.el.getBoundingClientRect();
@@ -461,7 +470,7 @@ class Component extends DCLogic {
       }
       if (rHero) {
         const target = Math.max(0, win.scrollY || 0);
-        rY += (target - rY) * 0.14;
+        rY += (target - rY) * (phone() ? 1 : 0.14);
         if (Math.abs(target - rY) < 0.3) rY = target;
         else if (!raf) raf = win.requestAnimationFrame(update);
         const y = rY;
