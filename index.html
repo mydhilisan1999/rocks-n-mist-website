@@ -60,6 +60,17 @@ html{scroll-padding-top:0px}
 .rm-motion .ph{will-change:translate}
 .rm-motion .herokb{will-change:translate}
 .rm-motion .rhero-bg,.rm-motion .cta-bg{will-change:translate;backface-visibility:hidden}
+/* phones: the header moves with the browser's own scrolling (no script), so it stays smooth */
+@supports (animation-timeline: scroll()){
+.rm-phone .herokb{animation:herokb 28s ease-in-out infinite alternate,rnmBg linear both;animation-timeline:auto,scroll(root);animation-range:normal,0px 100vh}
+@keyframes rnmBg{to{translate:0 52vh}}
+.rm-phone .hero-in>p:first-child{animation:rnmEy linear both;animation-timeline:scroll(root);animation-range:0px 320px}
+@keyframes rnmEy{to{translate:0 -96px;opacity:0}}
+.rm-phone .hero-in>h1{animation:rnmTi linear both;animation-timeline:scroll(root);animation-range:0px 440px}
+@keyframes rnmTi{to{translate:0 -164px;scale:1.08;opacity:0}}
+.rm-phone .hero-in>h1+*{animation:rnmTx linear both;animation-timeline:scroll(root);animation-range:70px 430px}
+@keyframes rnmTx{to{translate:0 -104px;opacity:0}}
+}
 .rm-motion .hero-in>*,.rm-motion #book{will-change:translate,opacity}
 .burger{display:inline-flex}
 .mmenu{display:flex}
@@ -431,6 +442,9 @@ class Component extends DCLogic {
     let raf = 0;
     const update = () => {
       raf = 0;
+      // phones: the browser moves the header itself (see the CSS), so the script leaves it alone
+      if (phone()) { root.classList.add('rm-phone'); return; }
+      root.classList.remove('rm-phone');
       const vh = viewH();
       // photos in the page stay put while scrolling (only the header and footer photos move)
       texts.forEach((t) => {
