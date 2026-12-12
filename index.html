@@ -35,6 +35,7 @@ a{color:#123D32}a:hover{color:#80634B}
 .kb>[data-picture-slot]{animation:kb 16s ease-in-out infinite alternate}
 .fl{animation:fl 7s ease-in-out infinite}
 @keyframes herokb{from{transform:scale(1.02)}to{transform:scale(1.1) translate(-1%,-1%)}}
+.herokb{max-width:none!important}
 .herokb{animation:herokb 28s ease-in-out infinite alternate;transform-origin:50% 45%}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:960px){.navlinks{display:none!important}.g2{grid-template-columns:1fr!important}.g2>*{margin-top:0!important}.g4{grid-template-columns:repeat(2,minmax(0,1fr))!important}.g4>*{margin-top:0!important}.book{grid-template-columns:1fr 1fr!important}.gal{grid-template-columns:repeat(2,minmax(0,1fr))!important}.gal>*{grid-column:span 1!important;grid-row:span 2!important}.ord{order:-1}}
@@ -169,7 +170,7 @@ body{margin:0}
     </a>
     <div class="navlinks" style="display: flex; gap: 40px; font-size: 12px; font-weight: 500; letter-spacing: 0.02em; font-family: Montserrat, sans-serif">
       <a href="index.html" class="on">Home</a>
-      <a href="resort.html">The Resort</a>
+      <a href="resort.html">The Villa</a>
       <a href="gallery.html">Gallery</a>
       <a href="#contact">Contact</a>
     </div>
@@ -179,37 +180,35 @@ body{margin:0}
   <div class="mback" aria-hidden="true" data-act="close" style="position: fixed; inset: 0; z-index: 90; background: rgba(18,30,24,0.38)"></div>
   <div class="mmenu" role="dialog" aria-label="Menu" style="position: fixed; top: 0; left: 0; bottom: 0; z-index: 100; width: min(82vw, 340px); box-sizing: border-box; flex-direction: column; padding: 22px 28px 32px; background: #FBF4E4; box-shadow: 12px 0 40px rgba(40,30,20,0.22); overflow-y: auto">
     <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px">
-      <a href="index.html" data-act="close" style="display: flex; align-items: center; gap: 10px; color: #123D32; text-decoration: none"><svg width="36" height="25" viewBox="0 0 44 30" aria-hidden="true"><path d="M2 26 L12 10 L17 17 L25 4 L32 14 L35 11 L42 26" fill="none" stroke="#D2B36C" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 21 Q14 17.5 21 21 T39 21" fill="none" stroke="#80634B" stroke-width="1.2" opacity="0.85"/></svg><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 19px; letter-spacing: 0.16em; font-weight: 500">ROCKS N MIST</span></a>
-      <button type="button" aria-label="Close menu" data-act="close" style="width: 44px; height: 44px; border: 1px solid rgba(128,99,75,0.35); border-radius: 6px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#123D32" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <a href="index.html" data-act="close" style="display: flex; align-items: center; gap: 10px; color: #123D32; text-decoration: none"><svg width="36" height="25" viewBox="0 0 44 30" aria-hidden="true"><path d="M2 26 L12 10 L17 17 L25 4 L32 14 L35 11 L42 26" fill="none" stroke="#D2B36C" stroke-width="1.6" stroke-linejoin="round"></path><path d="M5 21 Q14 17.5 21 21 T39 21" fill="none" stroke="#80634B" stroke-width="1.2" opacity="0.85"></path></svg><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 19px; letter-spacing: 0.16em; font-weight: 500">ROCKS N MIST</span></a>
+      <button type="button" aria-label="Close menu" data-act="close" style="width: 44px; height: 44px; border: 1px solid rgba(128,99,75,0.35); border-radius: 6px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#123D32" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
     </div>
     <a class="mlink on" href="index.html" data-act="close">Home</a>
-    <a class="mlink" href="resort.html" data-act="close">The Resort</a>
+    <a class="mlink" href="resort.html" data-act="close">The Villa</a>
     <a class="mlink" href="gallery.html" data-act="close">Gallery</a>
     <a class="mlink" href="#contact" data-act="close">Contact</a>
     <a class="btn btn-gold" href="index.html" data-act="close" style="margin-top: 24px; align-self: flex-start; padding: 12px 22px; border-radius: 6px; background: #D2B36C; color: #123D32; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; font-family: Montserrat, sans-serif">BOOK YOUR STAY</a>
   </div>
 </div>
 <section style="position: relative; min-height: 920px; display: flex; flex-direction: column; overflow: hidden; background: #123D32; padding-top: 70px">
-  <img class="herokb" src="assets/home-sunrise.jpg" alt="Sunrise over the Munnar hills, seen from Rocks N Mist" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 38%">
-  <img class="herokb herolayer" data-layer="mountains" src="assets/home-sunrise-mountains.webp" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 38%">
-  <img class="herokb herolayer" data-layer="foreground" src="assets/home-sunrise-foreground.webp" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 38%">
+  <img class="herokb" src="assets/home-berries.jpg" alt="Wild berries and leaves in the Munnar hills" style="position: absolute; top: 0; left: 0; width: 106%; height: 100%; max-width: none; object-fit: cover; object-position: center 70%">
   <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,22,17,0.55) 0%, rgba(8,22,17,0.08) 40%, rgba(8,22,17,0.15) 60%, rgba(8,22,17,0.7) 100%); pointer-events: none"></div>
   <div class="hero-in" style="position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 max(6vw, 24px) 120px; color: #fff">
-    <p style="margin: 0 0 22px; font-size: 12px; letter-spacing: 0.34em; color: #292b26; font-weight: 600; font-family: Montserrat, sans-serif">WELCOME TO</p>
+    <p style="margin: 0 0 22px; font-size: 12px; letter-spacing: 0.34em; color: #D2B36C; font-weight: 600; font-family: Montserrat, sans-serif; text-shadow: 0 1px 12px rgba(8,22,17,0.55)">WELCOME TO</p>
     <h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 300; font-size: clamp(64px, 12vw, 188px); line-height: 0.88; letter-spacing: 0.04em">ROCKS N MIST</h1>
-    <p style="margin: 30px auto 0; max-width: 540px; font-size: 18px; line-height: 1.7; color: #F5F0E5; font-family: Montserrat, sans-serif">Wood-warm rooms, slow mornings in the clouds and tea-green hills all around. Stay at the resort or live like a local at our homestay.</p>
+    <p style="margin: 30px auto 0; max-width: 540px; font-size: 18px; line-height: 1.7; color: #F5F0E5; font-family: Montserrat, sans-serif">An exclusive private villa in the hills of Munnar, with seven bedrooms, six of them looking out to Chokramudi Peak.</p>
   </div>
 </section>
 <div class="bookwrap" style="position: relative; z-index: 5; margin: -40px 0 -40px; padding: 0 max(6vw, 16px); background: linear-gradient(180deg, rgba(225,215,183,0) 40px, #E1D7B7 40px)">
   <form id="book" class="book" style="position: relative; margin: 0 auto; width: min(1080px, 90vw); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; background: #F5F0E5; border-radius: 10px; padding: 8px; box-shadow: 0 30px 70px rgba(10,36,29,0.35)">
-    <label style="display: flex; flex-direction: column; gap: 6px; padding: 14px 22px; border-right: 1px solid #DDD5C3"><span style="font-size: 11px; letter-spacing: 0.2em; color: #80634B; font-weight: 700">STAY</span><select style="font: 500 16px Manrope, sans-serif; color: #123D32; background: transparent; border: 0; padding: 0"><option>The Resort</option></select></label>
+    <label style="display: flex; flex-direction: column; gap: 6px; padding: 14px 22px; border-right: 1px solid #DDD5C3"><span style="font-size: 11px; letter-spacing: 0.2em; color: #80634B; font-weight: 700">STAY</span><select style="font: 500 16px Manrope, sans-serif; color: #123D32; background: transparent; border: 0; padding: 0"><option>The Villa</option></select></label>
     <label style="display: flex; flex-direction: column; gap: 6px; padding: 14px 22px; border-right: 1px solid #DDD5C3"><span style="font-size: 11px; letter-spacing: 0.2em; color: #80634B; font-weight: 700">CHECK-IN</span><input type="date" style="font: 500 16px Manrope, sans-serif; color: #123D32; background: transparent; border: 0; padding: 0"></label>
     <label style="display: flex; flex-direction: column; gap: 6px; padding: 14px 22px; border-right: 1px solid #DDD5C3"><span style="font-size: 11px; letter-spacing: 0.2em; color: #80634B; font-weight: 700">CHECK-OUT</span><input type="date" style="font: 500 16px Manrope, sans-serif; color: #123D32; background: transparent; border: 0; padding: 0"></label>
     <label style="display: flex; flex-direction: column; gap: 6px; padding: 14px 22px"><span style="font-size: 11px; letter-spacing: 0.2em; color: #80634B; font-weight: 700">GUESTS</span><select style="font: 500 16px Manrope, sans-serif; color: #123D32; background: transparent; border: 0; padding: 0"><option>2 adults</option><option>2 adults, 1 child</option><option>4 guests</option><option>Group (6+)</option></select></label>
     <button class="btn btn-green" type="button" style="min-height: 60px; padding: 0 34px; border: 0; border-radius: 6px; background: #123D32; color: #F5F0E5; font: 700 13px Manrope, sans-serif; letter-spacing: 0.12em; cursor: pointer">CHECK AVAILABILITY</button>
   </form>
 </div>
-<section style="background: #E1D7B7; position: relative; overflow: hidden; padding: 150px max(6vw, 24px)">
+<section style="background: #E1D7B7; position: relative; overflow: hidden; padding: 150px max(6vw, 24px) 260px; height: 90px">
   <svg aria-hidden="true" viewBox="0 0 1440 300" preserveAspectRatio="xMaxYMax slice" style="position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 320px; pointer-events: none">
     <defs><linearGradient id="fadeL5" x1="0" y1="0" x2="1" y2="0"><stop offset="0.25" stop-color="#fff" stop-opacity="0"></stop><stop offset="0.8" stop-color="#fff" stop-opacity="1"></stop></linearGradient><mask id="m5"><rect width="1440" height="300" fill="url(#fadeL5)"></rect></mask></defs>
     <g mask="url(#m5)" opacity="0.55">
@@ -219,62 +218,61 @@ body{margin:0}
     </g>
   </svg>
   <div style="position: relative; max-width: 1320px; margin: 0 auto">
-    <div class="g2 up" style="display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 72px; align-items: end; margin-bottom: 64px">
-      <div style="display: flex; flex-direction: column; gap: 24px"><div style="display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: 0.26em; font-weight: 600; color: #6E5440"><span aria-hidden="true" style="width: 36px; height: 1px; background: #D2B36C"></span>WHERE YOU'LL STAY</div><h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(40px, 5vw, 84px); line-height: 1.04; letter-spacing: -0.005em; color: #123D32">Two Ways to Stay</h2></div>
-      <p style="margin: 0; font-size: 18px; line-height: 1.8; font-family: Montserrat, sans-serif">Couples, families or groups — choose the polished comfort of the resort or the warmth of a Kerala home.</p>
+    <div class="g2 up" style="display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 72px; align-items: center; margin-bottom: 0">
+      <div style="display: flex; flex-direction: column; gap: 24px"><div style="display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: 0.26em; font-weight: 600; color: #6E5440"><span aria-hidden="true" style="width: 36px; height: 1px; background: #D2B36C"></span>THE PRIVATE VILLA</div><h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(40px, 5vw, 84px); line-height: 1.04; letter-spacing: -0.005em; color: #123D32">Seven Bedrooms, One Villa</h2></div>
+      <p style="margin: 0; font-size: 18px; line-height: 1.8; font-family: Montserrat, sans-serif">A private villa in Munnar, exclusively yours: seven spacious bedrooms, a large dining area and a fully equipped kitchen, surrounded by mist-covered mountains, breathtaking valley views and the enchanting beauty of Neelakurinji, the rare flower that blooms once every 12 years.</p>
     </div>
-    <div class="g4 stx" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #292B26"><div style="padding: 26px 28px 26px 0; border-left: 0; padding-left: 0"><div class="cnt" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 52px; font-weight: 400; line-height: 1; color: #123D32">2</div><div style="margin-top: 10px; font-size: 14px; color: #292B26">Ways to stay</div></div><div style="padding: 26px 28px 26px 0; border-left: 1px solid #292B26; padding-left: 28px"><div class="cnt" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 52px; font-weight: 400; line-height: 1; color: #123D32">23</div><div style="margin-top: 10px; font-size: 14px; color: #292B26">Rooms &amp; suites</div></div><div style="padding: 26px 28px 26px 0; border-left: 1px solid #292B26; padding-left: 28px"><div class="cnt" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 52px; font-weight: 400; line-height: 1; color: #123D32">6 km</div><div style="margin-top: 10px; font-size: 14px; color: #292B26">From Munnar town</div></div><div style="padding: 26px 28px 26px 0; border-left: 1px solid #292B26; padding-left: 28px"><div class="cnt" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 52px; font-weight: 400; line-height: 1; color: #123D32">∞</div><div style="margin-top: 10px; font-size: 14px; color: #292B26">Misty mornings</div></div></div>
   </div>
 </section>
 
 <section style="background: #FBF4E4; padding: 120px max(6vw, 24px) 150px">
   <div class="g2" style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 88px; align-items: center">
     <div class="ph rv" style="position: relative; height: 720px; border-radius: 4px; overflow: hidden">
-        <img data-picture-slot="" src="assets/resort-exterior.jpg" alt="Rocks N Mist Resort at night, with warm-lit railings and balconies" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 50%; background: #123D32">
+        <img data-picture-slot="" src="assets/resort-exterior.jpg" alt="Rocks N Mist villa at night, with warm-lit railings and balconies" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 50%; background: #123D32">
       </div>
     <div style="display: flex; flex-direction: column; gap: 22px; max-width: 440px">
-      <div style="display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: 0.26em; font-weight: 600; color: #6E5440"><span aria-hidden="true" style="width: 36px; height: 1px; background: #D2B36C"></span>THE RESORT</div>
-      <h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: 54px; line-height: 1.02; color: #123D32">Rocks N Mist Resort</h3>
-      <p style="margin: 0; font-size: 17px; line-height: 1.7; font-family: Montserrat, sans-serif; max-width: 457px">Valley-view rooms, wooden interiors, warm evenings</p>
+      <div style="display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: 0.26em; font-weight: 600; color: #6E5440"><span aria-hidden="true" style="width: 36px; height: 1px; background: #D2B36C"></span>THE VILLA</div>
+      <h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: 54px; line-height: 1.02; color: #123D32">Rocks N Mist Villa</h3>
+      <p style="margin: 0; font-size: 17px; line-height: 1.7; font-family: Montserrat, sans-serif; max-width: 457px">Seven bedrooms, a spacious dining area and a fully equipped kitchen</p>
       <div style="display: flex; flex-wrap: wrap; gap: 18px 44px; padding: 22px 0; border-top: 1px solid #D9D2C1; border-bottom: 1px solid #D9D2C1">
-          <div><div style="font-size: 11px; letter-spacing: 0.22em; font-weight: 700; color: #6E5440">STARTING FROM</div><div style="margin-top: 6px; display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; font-weight: 500; color: #123D32; line-height: 1">₹6,500</span><span style="font-size: 14px; color: #292B26">/ night</span></div></div>
-          <div><div style="font-size: 11px; letter-spacing: 0.22em; font-weight: 700; color: #6E5440">BEST FOR</div><div style="margin-top: 10px; font-size: 15px; color: #292B26">Couples · Honeymoon · Leisure stays</div></div>
+          <div><div style="font-size: 11px; letter-spacing: 0.22em; font-weight: 700; color: #6E5440">BEDROOMS</div><div style="margin-top: 6px; display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; font-weight: 500; color: #123D32; line-height: 1">7</span><span style="font-size: 14px; color: #292B26">in the villa</span></div></div>
+          <div><div style="font-size: 11px; letter-spacing: 0.22em; font-weight: 700; color: #6E5440">ALSO AT THE VILLA</div><div style="margin-top: 10px; font-size: 15px; color: #292B26">Driver's cabin · Car parking · Private balconies</div></div>
         </div>
-      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin-top: 6px"><a class="btn btn-gold" href="index.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; border-radius: 6px; background: #D2B36C; color: #123D32; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 0.12em">BOOK NOW</a><a class="tl" href="resort.html" style="color: #123D32; font-weight: 600; font-size: 15px">View rooms &amp; photos <span class="ar" aria-hidden="true">→</span></a></div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin-top: 6px"><a class="btn btn-gold" href="index.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; border-radius: 6px; background: #D2B36C; color: #123D32; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 0.12em">BOOK NOW</a><a class="tl" href="resort.html" style="color: #123D32; font-weight: 600; font-size: 15px">View bedrooms &amp; photos <span class="ar" aria-hidden="true">→</span></a></div>
     </div>
   </div>
 </section>
 
-<section id="experiences" style="background: #FBF4E4; color: #292B26; padding: 150px max(6vw, 24px) 160px">
+<section id="experiences" style="background: #FBF4E4; color: #292B26; padding: 150px max(6vw, 24px) 160px; padding-top: 100px; padding-bottom: 100px">
   <div style="max-width: 1320px; margin: 0 auto">
     <div class="up" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px; margin-bottom: 96px">
-      <div style="display: flex; flex-direction: column; align-items: center; gap: 24px"><div style="display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: 0.26em; font-weight: 600; color: #6E5440"><span aria-hidden="true" style="width: 36px; height: 1px; background: #D2B36C"></span>LIFE IN THE HILLS<span aria-hidden="true" style="width: 36px; height: 1px; background: #D2B36C"></span></div><h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(40px, 5vw, 84px); line-height: 1.04; letter-spacing: -0.005em; color: #123D32">Experiences</h2></div>
-      <p style="margin: 0; max-width: 720px; font-size: 18px; line-height: 1.85; color: #292B26; font-family: Montserrat, sans-serif">Wake to clouds drifting through the valley. Walk the <b style="color: #123D32; font-weight: 600">tea estates</b> before breakfast, chase <b style="color: #123D32; font-weight: 600">sunrise viewpoints</b>, gather round a <b style="color: #123D32; font-weight: 600">campfire</b> when the hills turn cold, and sit down to a <b style="color: #123D32; font-weight: 600">Kerala kitchen</b> spread cooked the way it is at home.</p>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 24px"><div style="display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: 0.26em; font-weight: 600; color: #6E5440"><span aria-hidden="true" style="width: 36px; height: 1px; background: #D2B36C"></span>INSIDE THE VILLA<span aria-hidden="true" style="width: 36px; height: 1px; background: #D2B36C"></span></div><h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; font-size: clamp(40px, 5vw, 84px); line-height: 1.04; letter-spacing: -0.005em; color: #123D32">Villa Highlights</h2></div>
+      <p style="margin: 0; max-width: 720px; font-size: 18px; line-height: 1.85; color: #292B26; font-family: Montserrat, sans-serif">Wake to <b style="color: #123D32; font-weight: 600">views of Chokramudi Peak</b> from six of the seven bedrooms, step out onto the <b style="color: #123D32; font-weight: 600">private balcony</b> that comes with every bedroom, gather everyone around the <b style="color: #123D32; font-weight: 600">spacious dining area</b>, and cook just as you like in the <b style="color: #123D32; font-weight: 600">fully equipped kitchen</b>.</p>
     </div>
     <div class="g4" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; align-items: start">
       <figure class="fl" style="margin: 0 0 0; display: flex; flex-direction: column; gap: 18px">
         <div class="ph rv kb" style="position: relative; height: 460px; border-radius: 4px">
-        <div data-picture-slot="" style="position: absolute; inset: 0; width: 100%; height: 100%; background: linear-gradient(160deg, #E4E9DE 0%, #C5D1C0 100%); color: #123D32; display: flex; align-items: flex-end; justify-content: flex-start; padding: 18px 20px; box-sizing: border-box; font-size: 12px; letter-spacing: 0.08em">Tea estate photo</div>
+        <div data-picture-slot="" style="position: absolute; inset: 0; width: 100%; height: 100%; background: linear-gradient(160deg, #E4E9DE 0%, #C5D1C0 100%); color: #123D32; display: flex; align-items: flex-end; justify-content: flex-start; padding: 18px 20px; box-sizing: border-box; font-size: 12px; letter-spacing: 0.08em">Peak-view bedroom photo</div>
       </div>
-        <figcaption><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; color: #123D32">Tea estate walks</div><div style="margin-top: 4px; font-size: 14px; color: #292B26">Guided, early morning</div></figcaption>
+        <figcaption><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; color: #123D32">Chokramudi Peak views</div><div style="margin-top: 4px; font-size: 14px; color: #292B26">From six bedrooms</div></figcaption>
       </figure>
       <figure class="fl" style="animation-delay: -1.75s; margin: 110px 0 0; display: flex; flex-direction: column; gap: 18px">
         <div class="ph rv kb" style="position: relative; height: 360px; border-radius: 4px">
-        <div data-picture-slot="" style="position: absolute; inset: 0; width: 100%; height: 100%; background: linear-gradient(160deg, #E4E9DE 0%, #C5D1C0 100%); color: #123D32; display: flex; align-items: flex-end; justify-content: flex-start; padding: 18px 20px; box-sizing: border-box; font-size: 12px; letter-spacing: 0.08em">Viewpoint photo</div>
+        <img data-picture-slot="" src="assets/private-balcony.jpg" alt="A private bedroom balcony" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 55%; background: #123D32">
       </div>
-        <figcaption><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; color: #123D32">Sunrise viewpoints</div><div style="margin-top: 4px; font-size: 14px; color: #292B26">Above the clouds</div></figcaption>
+        <figcaption><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; color: #123D32">Private balcony</div><div style="margin-top: 4px; font-size: 14px; color: #292B26">With every bedroom</div></figcaption>
       </figure>
       <figure class="fl" style="animation-delay: -3.5s; margin: 40px 0 0; display: flex; flex-direction: column; gap: 18px">
         <div class="ph rv kb" style="position: relative; height: 420px; border-radius: 4px">
-        <div data-picture-slot="" style="position: absolute; inset: 0; width: 100%; height: 100%; background: linear-gradient(160deg, #E4E9DE 0%, #C5D1C0 100%); color: #123D32; display: flex; align-items: flex-end; justify-content: flex-start; padding: 18px 20px; box-sizing: border-box; font-size: 12px; letter-spacing: 0.08em">Campfire photo</div>
+        <img data-picture-slot="" src="assets/dining-area.jpg" alt="The villa dining area with wooden tables and pendant lights" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; background: #123D32">
       </div>
-        <figcaption><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; color: #123D32">Campfire evenings</div><div style="margin-top: 4px; font-size: 14px; color: #292B26">Music, stars, warm tea</div></figcaption>
+        <figcaption><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; color: #123D32">Spacious dining</div><div style="margin-top: 4px; font-size: 14px; color: #292B26">Room for the whole party</div></figcaption>
       </figure>
       <figure class="fl" style="animation-delay: -5.25s; margin: 150px 0 0; display: flex; flex-direction: column; gap: 18px">
         <div class="ph rv kb" style="position: relative; height: 340px; border-radius: 4px">
-        <div data-picture-slot="" style="position: absolute; inset: 0; width: 100%; height: 100%; background: linear-gradient(160deg, #E4E9DE 0%, #C5D1C0 100%); color: #123D32; display: flex; align-items: flex-end; justify-content: flex-start; padding: 18px 20px; box-sizing: border-box; font-size: 12px; letter-spacing: 0.08em">Kerala meal photo</div>
+        <div data-picture-slot="" style="position: absolute; inset: 0; width: 100%; height: 100%; background: linear-gradient(160deg, #E4E9DE 0%, #C5D1C0 100%); color: #123D32; display: flex; align-items: flex-end; justify-content: flex-start; padding: 18px 20px; box-sizing: border-box; font-size: 12px; letter-spacing: 0.08em">Kitchen photo</div>
       </div>
-        <figcaption><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; color: #123D32">Kerala kitchen</div><div style="margin-top: 4px; font-size: 14px; color: #292B26">Home-style meals</div></figcaption>
+        <figcaption><div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; color: #123D32">Fully equipped kitchen</div><div style="margin-top: 4px; font-size: 14px; color: #292B26">Ready for home cooking</div></figcaption>
       </figure>
     </div>
   </div>
@@ -282,14 +280,14 @@ body{margin:0}
 <section style="background: #FBF4E4; padding: 150px max(6vw, 24px)">
   <div class="g2" style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 5fr); gap: 28px; align-items: end">
     <div class="ph rv" style="position: relative; height: 380px; border-radius: 4px">
-        <div data-picture-slot="" style="position: absolute; inset: 0; width: 100%; height: 100%; background: linear-gradient(160deg, #E4E9DE 0%, #C5D1C0 100%); color: #123D32; display: flex; align-items: flex-end; justify-content: flex-start; padding: 18px 20px; box-sizing: border-box; font-size: 12px; letter-spacing: 0.08em">Misty valley photo</div>
+        <img data-picture-slot="" src="assets/villa-exterior-night.jpg" alt="The villa at night, with lit railings, stairs and balconies" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; background: #123D32">
       </div>
     <div class="ph rv" style="position: relative; height: 260px; border-radius: 4px">
-        <div data-picture-slot="" style="position: absolute; inset: 0; width: 100%; height: 100%; background: linear-gradient(160deg, #E4E9DE 0%, #C5D1C0 100%); color: #123D32; display: flex; align-items: flex-end; justify-content: flex-start; padding: 18px 20px; box-sizing: border-box; font-size: 12px; letter-spacing: 0.08em">Wood interior photo</div>
+        <img data-picture-slot="" src="assets/bedroom.jpg" alt="A villa bedroom with a double bed, wardrobe and a wooden reading chair" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 60%; background: #123D32">
       </div>
     <div class="up" style="display: flex; flex-direction: column; gap: 26px; padding-left: 40px">
       <div style="display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: 0.26em; font-weight: 600; color: #6E5440"><span aria-hidden="true" style="width: 36px; height: 1px; background: #D2B36C"></span>GALLERY</div>
-      <p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; line-height: 1.1; color: #123D32">See the rooms, the food and the mornings.</p>
+      <p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; line-height: 1.1; color: #123D32">See the bedrooms, the dining area and the views.</p>
       <div><a class="btn btn-line" href="gallery.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; border-radius: 6px; border: 1px solid #123D32; color: #123D32; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 0.12em">VIEW GALLERY →</a></div>
     </div>
   </div>
@@ -305,7 +303,7 @@ body{margin:0}
     <a class="fr" href="index.html" aria-label="Rocks N Mist home" style="--i: 0; display: flex; flex-direction: column; align-items: center; gap: 12px">
       <svg width="84" height="56" viewBox="0 0 44 30" aria-hidden="true"><path d="M2 26 L12 10 L17 17 L25 4 L32 14 L35 11 L42 26" fill="none" stroke="#D2B36C" stroke-width="1.4" stroke-linejoin="round"/><path d="M5 21 Q14 17.5 21 21 T39 21" fill="none" stroke="#F5F0E5" stroke-width="1.1" opacity="0.85"/></svg>
       <span style="font-family: 'Cormorant Garamond', serif; font-size: 40px; letter-spacing: 0.16em; font-weight: 500; line-height: 1">ROCKS N MIST</span>
-      <span style="font-size: 12px; letter-spacing: 0.32em; color: #D2B36C; font-weight: 600">RESORT &amp; HOMESTAY</span>
+      <span style="font-size: 12px; letter-spacing: 0.32em; color: #D2B36C; font-weight: 600">PRIVATE VILLA · MUNNAR</span>
     </a>
 
     <div class="fr" style="--i: 1; display: flex; gap: 14px; margin-top: 36px">
